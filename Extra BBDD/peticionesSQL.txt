@@ -1,0 +1,64 @@
+-- peticionesSQL.txt
+-- Base de datos: RecuAAD
+-- Asignatura: Acceso a datos - 2ª Evaluación Recuperación
+
+-- 1. Crear la base de datos
+CREATE DATABASE IF NOT EXISTS RecuAAD;
+
+-- 2. Usar la base de datos
+USE RecuAAD;
+
+-- 3. Crear la tabla PELICULAS
+CREATE TABLE IF NOT EXISTS PELICULAS (
+    id             INT AUTO_INCREMENT PRIMARY KEY,
+    titulo         VARCHAR(200)   NOT NULL,
+    estreno        INT            NOT NULL,
+    duracion       INT            NOT NULL,
+    sinopsis       TEXT,
+    imagen         VARCHAR(500),
+    entradas_left  INT            NOT NULL DEFAULT 100,
+    sala           INT            NOT NULL DEFAULT 1,
+    precio         DECIMAL(5,2)  NOT NULL
+);
+
+-- 4. Insertar 10 películas de ejemplo
+INSERT INTO PELICULAS (titulo, estreno, duracion, sinopsis, imagen, entradas_left, sala, precio) VALUES
+('El Padrino', 1972, 175,
+ 'La historia de la poderosa familia mafiosa Corleone y la transición del poder al hijo menor Michael.',
+ 'https://upload.wikimedia.org/wikipedia/en/1/1c/Godfather_ver1.jpg', 80, 1, 7.50),
+
+('Interstellar', 2014, 169,
+ 'Un grupo de exploradores viaja a través de un agujero de gusano en busca de un nuevo hogar para la humanidad.',
+ 'https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg', 95, 2, 8.00),
+
+('El Rey León', 1994, 88,
+ 'Simba, un cachorro de león, huye tras la muerte de su padre. Años después regresa para reclamar su reino.',
+ 'https://upload.wikimedia.org/wikipedia/en/3/3d/The_Lion_King_poster.jpg', 120, 1, 6.50),
+
+('Matrix', 1999, 136,
+ 'Un hacker descubre que la realidad tal como la conocemos es una simulación creada por máquinas.',
+ 'https://upload.wikimedia.org/wikipedia/en/c/c1/The_Matrix_Poster.jpg', 60, 3, 7.00),
+
+('Titanic', 1997, 195,
+ 'Un romance épico a bordo del transatlántico más famoso de la historia en su viaje inaugural.',
+ 'https://upload.wikimedia.org/wikipedia/en/2/22/Titanic_poster.jpg', 75, 2, 7.50),
+
+('El Señor de los Anillos: La Comunidad del Anillo', 2001, 178,
+ 'Un hobbit emprende un peligroso viaje para destruir el Anillo Único y salvar la Tierra Media.',
+ 'https://upload.wikimedia.org/wikipedia/en/f/fb/Lord_Rings_Fellowship_Ring.jpg', 90, 1, 8.50),
+
+('Inception', 2010, 148,
+ 'Un ladrón especializado en robar secretos mediante el uso de la tecnología del sueño compartido.',
+ 'https://upload.wikimedia.org/wikipedia/en/2/2e/Inception_%282010%29_theatrical_poster.jpg', 85, 2, 8.00),
+
+('Pulp Fiction', 1994, 154,
+ 'Las historias entrelazadas de criminales, boxeadores y gangsters en Los Ángeles.',
+ 'https://upload.wikimedia.org/wikipedia/en/3/3b/Pulp_Fiction_%281994%29_poster.jpg', 70, 3, 7.50),
+
+('Forrest Gump', 1994, 142,
+ 'La extraordinaria vida de Forrest Gump, un hombre que sin buscarlo se convierte en testigo de la historia de EE.UU.',
+ 'https://upload.wikimedia.org/wikipedia/en/6/67/Forrest_Gump_poster.jpg', 110, 1, 7.00),
+
+('Avengers: Endgame', 2019, 181,
+ 'Los Vengadores supervivientes se reúnen para revertir los efectos del chasquido de Thanos.',
+ 'https://upload.wikimedia.org/wikipedia/en/0/0d/Avengers_Endgame_poster.jpg', 50, 2, 9.00);
